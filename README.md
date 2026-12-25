@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/locandina.png" alt="Micropolis 360 Poster" width="340" />
+<img src="docs/locandina.png" alt="Micropolis Poster" width="340" />
 
-# Micropolis 360
+# Micropolis
 
 **Educational open-source 3D diorama port of [SimHacker/micropolis](https://github.com/SimHacker/micropolis) for Xbox 360, Windows x64 Portable, Linux x64 Portable, and Sony PSP**
 
@@ -14,7 +14,7 @@ Developed by **[Garage Zero Lab](https://github.com/garagezerolab)** with the as
 
 ## About This Project (Educational & AI-Assisted)
 
-**Micropolis 360** is an **educational, experimental project** created to explore cross-platform 3D graphics porting, retro/modern console rendering pipelines, and asset optimization on constrained hardware — built with the help of **Gemini AI** (Google DeepMind) and released openly for learning and community fun.
+**Micropolis** is an **educational, experimental project** created to explore cross-platform 3D graphics porting, retro/modern console rendering pipelines, and asset optimization on constrained hardware — built with the help of **Gemini AI** (Google DeepMind) and released openly for learning and community fun.
 
 It brings the original open-source **`MicropolisCore`** city-building simulation (*Will Wright / Don Hopkins / Electronic Arts Inc.*) into a modern **3D diorama** world while preserving 100% of the original mechanics, balance, **24 classic cities**, and **8 classic scenarios**.
 
@@ -31,25 +31,25 @@ It brings the original open-source **`MicropolisCore`** city-building simulation
 
 ## Real Screenshots
 
-### Xbox 360 (`micropolis360.xex`)
+### Xbox 360 (`micropolis_xbox360.xex`)
 | Day | Night |
 | :---: | :---: |
 | ![Xbox 360 Day](docs/screenshots/xbox360_day.png) | ![Xbox 360 Night](docs/screenshots/xbox360_night.png) |
 
-### Windows x64 Portable (`Micropolis360_Portable.exe`, `1600×900`, DirectX 11, 4× MSAA)
+### Windows x64 Portable (`Micropolis_Windows_x64.exe`, `1600×900`, DirectX 11, 4× MSAA)
 | Title Screen (`MICROPOLIS WINDOWS`) | Gameplay (New City) |
 | :---: | :---: |
 | ![Windows Title](docs/screenshots/windows_title.png) | ![Windows Gameplay](docs/screenshots/windows_portable.png) |
 
-### Sony PSP (`Micropolis360.iso`, `480×272`, native `sceGu`/`sceGum`)
-| Title Screen (`MICROPOLIS PSP`) | Gameplay (`SEL: Cam`) |
-| :---: | :---: |
-| ![PSP Title](docs/screenshots/psp_title.png) | ![PSP Gameplay](docs/screenshots/psp_gameplay.png) |
-
-### Linux x64 Portable (`MicropolisLinux_x64`, `1280×720`, SDL2 + OpenGL)
+### Linux x64 Portable (`Micropolis_Linux_x64`, `1280×720`, SDL2 + OpenGL)
 | Title Screen (`MICROPOLIS LINUX`) | Gameplay (Kyoto) |
 | :---: | :---: |
 | ![Linux Title](docs/screenshots/linux_title.png) | ![Linux Gameplay](docs/screenshots/linux_gameplay.png) |
+
+### Sony PSP (`Micropolis_PSP.iso`, `480×272`, native `sceGu`/`sceGum`)
+| Title Screen (`MICROPOLIS PSP`) | Gameplay (`SEL: Cam`) |
+| :---: | :---: |
+| ![PSP Title](docs/screenshots/psp_title.png) | ![PSP Gameplay](docs/screenshots/psp_gameplay.png) |
 
 ---
 
@@ -59,16 +59,16 @@ Each release binary is completely self-contained and embeds all textures, 3D mod
 
 | Platform | Release File | Runtime / Tech | Save Location |
 | :--- | :--- | :--- | :--- |
-| **Xbox 360** *(RGH / JTAG / Xenia)* | `micropolis360.xex` | Native PPC `xsdk` + ATI Xenos GLSL shaders (`1280×720`, direct-to-eDRAM 2-pass) | `game:\saves\` |
-| **Windows x64 Portable** | `Micropolis360_Portable.exe` | Native Direct3D 11 (`4× MSAA`), static CRT (`/MT`), WinMM audio, XInput + Mouse/Keyboard | `saves\` next to the `.exe` |
-| **Linux x64 Portable** | `MicropolisLinux_x64` | Native SDL2 + OpenGL 2.1 (`1280×720`, resizable, 2048px decoded textures + night atlas), `48 kHz` audio | `saves/` next to the binary |
-| **Sony PSP** *(CFW / PPSSPP)* | `Micropolis360.iso` | Native `sceGu`/`sceGum` VFPU (`480×272`, 333 MHz), swizzled mipmaps, `44.1 kHz` float-LUT audio | `ms0:/PSP/SAVEDATA/MICROPOLIS360/` |
+| **Xbox 360** *(RGH / JTAG / Xenia)* | `micropolis_xbox360.xex` | Native PPC `xsdk` + ATI Xenos GLSL shaders (`1280×720`, direct-to-eDRAM 2-pass) | `game:\saves\` |
+| **Windows x64 Portable** | `Micropolis_Windows_x64.exe` | Native Direct3D 11 (`4× MSAA`), static CRT (`/MT`), WinMM audio, XInput + Mouse/Keyboard | `saves\` next to the `.exe` |
+| **Linux x64 Portable** | `Micropolis_Linux_x64` | Native SDL2 + OpenGL 2.1 (`1280×720`, resizable, 2048px decoded textures + night atlas), `48 kHz` audio | `saves/` next to the binary |
+| **Sony PSP** *(CFW / PPSSPP)* | `Micropolis_PSP.iso` | Native `sceGu`/`sceGum` VFPU (`480×272`, 333 MHz), swizzled mipmaps, `44.1 kHz` float-LUT audio | `ms0:/PSP/SAVEDATA/MICROPOLIS360/` |
 
 ---
 
-### 1. Xbox 360 (`micropolis360.xex`)
+### 1. Xbox 360 (`micropolis_xbox360.xex`)
 - **How it works:** A native unsigned Xbox 360 executable compiled with `xsdk` (GCC `powerpc-xsdk-elf` + VMX128 optimizations) targeting real RGH/JTAG consoles and Xenia Canary. All textures, 3D models, cubemaps, shaders, cities, scenarios, and SFX are embedded directly inside the `.xex` (~24 MiB).
-- **Installation:** Copy `micropolis360.xex` (you may rename it to `default.xex`) into a folder on HDD/USB (e.g. `Hdd1:\Games\Micropolis360\`) and launch it from Aurora, Freestyle Dash, or XeXMenu.
+- **Installation:** Copy `micropolis_xbox360.xex` (you may rename it to `default.xex`) into a folder on HDD/USB (e.g. `Hdd1:\Games\Micropolis\`) and launch it from Aurora, Freestyle Dash, or XeXMenu.
 - **Saves:** Automatically stored in `game:\saves\` (up to 4 slots). *(Note: Xenia may treat `game:\` as read-only depending on configuration.)*
 - **Controls (Xbox 360 Controller):**
   - `LS` / `D-Pad`: Move cursor (camera-relative)
@@ -86,9 +86,9 @@ Each release binary is completely self-contained and embeds all textures, 3D mod
 
 ---
 
-### 2. Windows x64 Portable (`Micropolis360_Portable.exe`)
+### 2. Windows x64 Portable (`Micropolis_Windows_x64.exe`)
 - **How it works:** A single portable 64-bit Windows executable (~24 MiB) with **zero installer** and **no external DLLs** beyond standard Windows components (`d3d11.dll`, `D3DCOMPILER_47.dll`, `XINPUT9_1_0.dll`, `WINMM.dll`). Displays **`MICROPOLIS WINDOWS`** on startup and supports both **Keyboard/Mouse** and **Xbox Controllers (XInput)**.
-- **Installation:** Place `Micropolis360_Portable.exe` in any writable folder and double-click to launch.
+- **Installation:** Place `Micropolis_Windows_x64.exe` in any writable folder and double-click to launch.
 - **Saves:** Stored in a `saves\` subfolder automatically created next to the `.exe`.
 - **Input Improvements:**
   - Smooth **pixel-delta right-click camera orbit** (frame-rate independent, no excessive acceleration).
@@ -112,17 +112,17 @@ Each release binary is completely self-contained and embeds all textures, 3D mod
 
 ---
 
-### 3. Linux x64 Portable (`MicropolisLinux_x64`)
+### 3. Linux x64 Portable (`Micropolis_Linux_x64`)
 - **How it works:** A self-contained native 64-bit Linux executable (~19 MiB) using **SDL2 + OpenGL 2.1**. Embeds all full-resolution **2048×2048** textures (decoded at startup with mipmaps + generated night-window atlas), all 48 3D models, the animated 3D giant monster, Selawik OFL font, 24 cities, 8 scenarios, and 35 SFX (`48 kHz` SDL2 audio). Displays **`MICROPOLIS LINUX`** on startup.
-- **Installation:** Make executable (`chmod +x MicropolisLinux_x64`) and run `./MicropolisLinux_x64`. Requires standard system `libSDL2-2.0` and `libGL` runtime libraries.
+- **Installation:** Make executable (`chmod +x Micropolis_Linux_x64`) and run `./Micropolis_Linux_x64`. Requires standard system `libSDL2-2.0` and `libGL` runtime libraries.
 - **Saves:** Automatically stored in a `saves/` folder next to the binary.
 - **Controls:** Same Keyboard & Mouse layout as Windows (pixel-delta right-click camera orbit, calibrated wheel zoom, `Esc` edge-triggered menu, `F11` / `Alt+Enter` fullscreen, plus automatic SDL2 GameController support).
 
 ---
 
-### 4. Sony PSP (`Micropolis360.iso`)
+### 4. Sony PSP (`Micropolis_PSP.iso`)
 - **How it works:** A native homebrew UMD ISO image (`MICR00360`, `PSP_SYSTEM_VER=3.90`, built with `mkisofs -iso-level 4 -xa -N -d` without `;1` version suffixes for real-hardware `isofs.prx` compatibility). Runs at **333 MHz** using the PSP `sceGu`/`sceGum` VFPU pipeline (`480×272`), swizzled mipmapped textures, a dedicated night-window atlas, an LRU chunk cache, and pure-`float` sine LUT `44.1 kHz` audio.
-- **Installation:** Copy `Micropolis360.iso` to `ms0:/ISO/Micropolis360.iso` on your PSP-1000/2000/3000/Go (CFW — UMD ISO mode: `Inferno` or `Sony NP9660`) or open it directly in **PPSSPP**.
+- **Installation:** Copy `Micropolis_PSP.iso` to `ms0:/ISO/Micropolis_PSP.iso` on your PSP-1000/2000/3000/Go (CFW — UMD ISO mode: `Inferno` or `Sony NP9660`) or open it directly in **PPSSPP**.
 - **Saves:** Redirected automatically from read-only `disc0:` to `ms0:/PSP/SAVEDATA/MICROPOLIS360/` (with `ef0:` fallback for PSP Go internal storage).
 - **Controls (PSP + Dedicated Camera Mode):**
   - `Analog` / `D-Pad`: Move cursor (**or orbit/tilt 3D camera when `CAMERA` mode is active**)
@@ -163,14 +163,12 @@ cmake --build /root/micropolis360-build
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools/build_win64.ps1
 ```
-Outputs `dist/Micropolis360_Portable.exe`.
 
 ### Linux x64 Portable (GCC + SDL2 + OpenGL)
 ```bash
 sudo apt install libsdl2-dev libgl1-mesa-dev
 bash tools/build_linux.sh
 ```
-Outputs `dist/MicropolisLinux_x64`.
 
 ### Sony PSP (`pspdev` v20241031, WSL Ubuntu 22.04)
 ```bash
@@ -180,7 +178,6 @@ python3 tools/build_psp_assets.py
 # Build bootable ISO-9660 XA image (MICR00360, no ;1 suffixes)
 bash tools/build_psp.sh
 ```
-Outputs `dist/psp/ISO/Micropolis360.iso`.
 
 ---
 
@@ -189,24 +186,6 @@ Outputs `dist/psp/ISO/Micropolis360.iso`.
 - [ASSETS_LICENSES.md](ASSETS_LICENSES.md) — Full CC0 / SIL OFL 1.1 asset & font catalog
 - [RELEASE_NOTES.md](docs/RELEASE_NOTES.md) — v1.0.0 release summary
 - [README_IT.md](README_IT.md) — Historical Xbox 360 build notes (Italian)
-
----
-
-## Repository Layout
-
-```text
-├── engine/              # Original MicropolisCore simulation (C++, GPLv3)
-├── src/                 # Shared app, Xbox 360 / Win32 D3D11 / PSP sceGu renderers, UI, audio
-│   ├── generated/       # Compiled binary assets (atlases, 3D models, monster, Selawik OFL font, cities, SFX)
-│   └── shaders/         # Xbox 360 GLSL shaders (Xenos)
-├── tools/               # Build & offline asset pipeline scripts (Python, PowerShell, Bash)
-├── host_tests/          # Headless Linux simulation tests & preview tools
-├── docs/                # Unified game poster, real screenshots, and release notes
-├── MANUALE.md           # Quick-start manual (Italian)
-├── README_IT.md         # Historical Xbox 360 build notes (Italian)
-├── ASSETS_LICENSES.md   # Full CC0 / SIL OFL 1.1 asset & font catalog
-└── LICENSE              # GNU General Public License v3.0
-```
 
 ---
 

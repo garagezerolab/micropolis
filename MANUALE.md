@@ -1,4 +1,4 @@
-# Micropolis 360 — Manuale Rapido
+# Micropolis — Manuale Rapido
 
 Porting 3D in alta definizione del classico **Micropolis**, con simulazione originale `MicropolisCore`, illuminazione giorno/notte, alberi e fiumi rimasterizzati e disastri 3D (incluso **Mostro Gigante**), disponibile per **Xbox 360**, **Windows 64-bit Portatile** e **Sony PSP**.
 
@@ -6,9 +6,10 @@ Porting 3D in alta definizione del classico **Micropolis**, con simulazione orig
 
 ## 1. Avvio rapido
 
-- **Xbox 360**: copia `dist/micropolis360.xex` in una cartella della console e avvialo da dash/launcher. Salvataggi in `game:\saves`.
-- **Windows 64-bit Portatile**: copia il singolo file `dist/Micropolis360_Portable.exe` in qualsiasi cartella e avvialo (DirectX 11, nessuna installazione). Salvataggi in `saves\` accanto all'`.exe`.
-- **Sony PSP** *(PSP-1000/2000/3000/Go con CFW o PPSSPP)*: copia `Micropolis360.iso` in `ms0:/ISO/Micropolis360.iso` (modalità UMD ISO: `Inferno` o `Sony NP9660`). Salvataggi in `ms0:/PSP/SAVEDATA/MICROPOLIS360/`.
+- **Xbox 360**: copia `dist/micropolis_xbox360.xex` in una cartella della console e avvialo da dash/launcher. Salvataggi in `game:\saves`.
+- **Windows 64-bit Portatile**: copia il singolo file `dist/Micropolis_Windows_x64.exe` in qualsiasi cartella e avvialo (DirectX 11, nessuna installazione). Salvataggi in `saves\` accanto all'`.exe`.
+- **Linux 64-bit Portatile**: rendi eseguibile `dist/Micropolis_Linux_x64` (`chmod +x`) e avvialo (SDL2 + OpenGL). Salvataggi in `saves/` accanto al binario.
+- **Sony PSP** *(PSP-1000/2000/3000/Go con CFW o PPSSPP)*: copia `Micropolis_PSP.iso` in `ms0:/ISO/Micropolis_PSP.iso` (modalità UMD ISO: `Inferno` o `Sony NP9660`). Salvataggi in `ms0:/PSP/SAVEDATA/MICROPOLIS360/`.
 
 ---
 
