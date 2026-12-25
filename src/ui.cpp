@@ -422,17 +422,26 @@ static void draw_hud(UiBuilder &b, const Micropolis &sim, const UiState &ui) {
     b.text_center(1079.0f, 32.0f, loc_str(lang, cam_ids[ui.cam_preset]), false, 0.74f, rgba(COL_TEXT, 0.95f));
 
     // Active overlay badge (rightmost)
+#ifdef PSP_BUILD
+    if (ui.psp_cam_mode) {
+        b.round_rect(1148.0f, 28.0f, 96.0f, 30.0f, 8.0f, rgba(COL_ACCENT, 0.36f));
+        b.text_center(1196.0f, 32.0f, "CAMERA", true, 0.64f, rgba(COL_ACCENT, 1.0f));
+    } else if (ui.overlay != OVL_NONE) {
+        b.round_rect(1148.0f, 28.0f, 96.0f, 30.0f, 8.0f, rgba(COL_ACCENT, 0.28f));
+        b.text_center(1196.0f, 32.0f, loc_overlay_name(lang, ui.overlay), false, 0.65f, rgba(COL_ACCENT, 1.0f));
+    } else {
+        b.round_rect(1148.0f, 28.0f, 96.0f, 30.0f, 8.0f, rgba(COL_PANEL_HI, 0.75f));
+        b.text_center(1196.0f, 32.0f, lang == LANG_IT ? "SEL: Cam" : "SEL: Cam", false, 0.64f, rgba(COL_MUTED, 1.0f));
+    }
+#else
     if (ui.overlay != OVL_NONE) {
         b.round_rect(1148.0f, 28.0f, 96.0f, 30.0f, 8.0f, rgba(COL_ACCENT, 0.28f));
         b.text_center(1196.0f, 32.0f, loc_overlay_name(lang, ui.overlay), false, 0.65f, rgba(COL_ACCENT, 1.0f));
     } else {
         b.round_rect(1148.0f, 28.0f, 96.0f, 30.0f, 8.0f, rgba(COL_PANEL_HI, 0.75f));
-#ifdef PSP_BUILD
-        b.text_center(1196.0f, 32.0f, lang == LANG_IT ? "SEL: Mappe" : "SEL: Maps", false, 0.64f, rgba(COL_MUTED, 1.0f));
-#else
         b.text_center(1196.0f, 32.0f, lang == LANG_IT ? "Back: Mappe" : "Back: Maps", false, 0.64f, rgba(COL_MUTED, 1.0f));
-#endif
     }
+#endif
 
     // --- Advisor News Ticker ---
     if (ui.ticker_timer > 0.0f && ui.ticker_text[0]) {

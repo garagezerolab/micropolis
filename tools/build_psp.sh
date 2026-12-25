@@ -30,10 +30,18 @@ done
 echo "=== Compiling Micropolis 360 App (PSP) ==="
 APP_SRCS=(platform_psp app mesh_builder textures ui localization audio model_library)
 APP_OBJS=""
+HDR_DEPS=0
+for h in "$ROOT/src/app.h" "$ROOT/src/ui.h" "$ROOT/src/generated/psp/psp_font_512.h"; do
+    if [ -f "$BUILD/src_platform_psp.o" ] && [ "$h" -nt "$BUILD/src_platform_psp.o" ]; then HDR_DEPS=1; fi
+    if [ -f "$BUILD/src_ui.o" ] && [ "$h" -nt "$BUILD/src_ui.o" ]; then HDR_DEPS=1; fi
+done
 for base in "${APP_SRCS[@]}"; do
     f="$ROOT/src/${base}.cpp"
     obj="$BUILD/src_${base}.o"
     APP_OBJS="$APP_OBJS $obj"
+    if [ "$HDR_DEPS" -eq 1 ] && { [ "$base" = "platform_psp" ] || [ "$base" = "ui" ] || [ "$base" = "app" ]; }; then
+        rm -f "$obj"
+    fi
     if [ ! -f "$obj" ] || [ "$f" -nt "$obj" ]; then
         echo "  [SRC] ${base}.cpp"
         psp-g++ $APP_FLAGS -c "$f" -o "$obj"

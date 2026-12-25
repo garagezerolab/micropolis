@@ -1193,7 +1193,12 @@ static LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         if (wp == VK_RETURN && (lp & (1 << 29))) { g_toggle_fs = true; return 0; }
         break;
     case WM_KEYDOWN:
+        if (lp & (1 << 30)) return 0; // Ignore Windows key auto-repeat so menus never flicker!
         if (wp == VK_F11) { g_toggle_fs = true; return 0; }
+        if (wp == VK_ESCAPE) {
+            g_kbd_edge_queue |= (g_app.ui.screen == SCR_PLAYING && !g_app.ui.drawer_open) ? BTN_START : BTN_B;
+            return 0;
+        }
         if (wp == VK_OEM_4) g_kbd_edge_queue |= BTN_LB;
         if (wp == VK_OEM_6) g_kbd_edge_queue |= BTN_RB;
         if (wp == VK_TAB || wp == 'Y') g_kbd_edge_queue |= BTN_Y;
@@ -1298,7 +1303,6 @@ static GameInput gather_input(bool active_win) {
     if (rt) kh |= BTN_RIGHT;
     if (kd(VK_RETURN) || kd(VK_SPACE)) kh |= BTN_A;
     if (kd(VK_BACK)) kh |= BTN_B;
-    if (kd(VK_ESCAPE)) kh |= (g_app.ui.screen == SCR_PLAYING && !g_app.ui.drawer_open) ? BTN_START : BTN_B;
 
     if (g_app.ui.screen == SCR_PLAYING && !g_app.ui.drawer_open) {
         if (lt) in.lx -= 1.0f;
@@ -1313,9 +1317,11 @@ static GameInput gather_input(bool active_win) {
         if (kd(VK_OEM_PLUS) || kd(VK_ADD)) in.rt = std::max(in.rt, 0.85f);
     }
 
-    // 3) Mouse Zoom + Right-Drag Orbit + Left-Click Build
-    if (g_wheel_accum > 0.01f) { in.rt = std::max(in.rt, std::min(1.0f, g_wheel_accum * 0.9f)); g_wheel_accum = 0.0f; }
-    else if (g_wheel_accum < -0.01f) { in.lt = std::max(in.lt, std::min(1.0f, -g_wheel_accum * 0.9f)); g_wheel_accum = 0.0f; }
+    // 3) Mouse Zoom + Right-Drag Orbit + Left-Click Build (direct pixel-delta, smooth & frame-rate independent!)
+    if (fabsf(g_wheel_accum) > 0.01f) {
+        g_app.target_dist = std::max(8.5f, std::min(76.0f, g_app.target_dist - g_wheel_accum * 2.2f));
+        g_wheel_accum = 0.0f;
+    }
 
     if (g_rmb_down) {
         POINT cur{};
@@ -1323,8 +1329,12 @@ static GameInput gather_input(bool active_win) {
         ScreenToClient(g_d3d.hwnd, &cur);
         int dx = cur.x - g_rmb_last.x, dy = cur.y - g_rmb_last.y;
         if (abs(dx) > 2 || abs(dy) > 2) g_rmb_dragged = true;
-        in.rx += std::max(-2.5f, std::min(2.5f, (float)dx * 0.12f));
-        in.ry += std::max(-2.5f, std::min(2.5f, (float)dy * 0.10f));
+        if (g_app.ui.screen == SCR_PLAYING && !g_app.ui.drawer_open && (dx != 0 || dy != 0)) {
+            if (g_app.ui.cam_preset == CAM_CINEMATIC) g_app.ui.cam_preset = CAM_DIORAMA;
+            float inv = g_app.ui.invert_cam ? -1.0f : 1.0f;
+            g_app.target_yaw   -= (float)dx * 0.0045f * inv;
+            g_app.target_pitch  = std::max(0.32f, std::min(1.50f, g_app.target_pitch + (float)dy * 0.0038f * inv));
+        }
         g_rmb_last = cur;
     }
     if (g_rmb_tap) { in.pressed |= BTN_B; g_rmb_tap = false; }

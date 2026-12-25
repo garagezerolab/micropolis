@@ -508,6 +508,7 @@ void App::update(const GameInput &in, float dt) {
     update_particles(*sim, particles, dt, cam_tx, cam_tz);
 
     // Minimap periodic refresh
+    if (menu_cooldown > 0.0f) menu_cooldown = std::max(0.0f, menu_cooldown - dt);
     minimap_timer += dt;
     if (minimap_timer >= 0.45f) {
         minimap_timer = 0.0f;
@@ -595,7 +596,11 @@ void App::update(const GameInput &in, float dt) {
 
     if (ui.screen == SCR_PAUSE) {
         menu_move(9);
-        if (in.pressed & BTN_B || in.pressed & BTN_START) { ui.screen = SCR_PLAYING; audio_play_sfx("bop", 0, 0.35f); }
+        if (menu_cooldown <= 0.0f && (in.pressed & BTN_B || in.pressed & BTN_START)) {
+            ui.screen = SCR_PLAYING;
+            menu_cooldown = 0.14f;
+            audio_play_sfx("bop", 0, 0.35f);
+        }
         else if (in.pressed & BTN_A) {
             audio_play_sfx("beep", 0, 0.65f);
             switch (ui.menu_idx) {
@@ -817,15 +822,17 @@ void App::update(const GameInput &in, float dt) {
     }
 
     // --- SCR_PLAYING ---
-    if (in.pressed & BTN_START) {
+    if (menu_cooldown <= 0.0f && (in.pressed & BTN_START)) {
         ui.menu_idx = 0;
         ui.screen = SCR_PAUSE;
+        menu_cooldown = 0.14f;
         audio_play_sfx("beep", 0, 0.5f);
         return;
     }
 
-    if (in.pressed & BTN_Y) {
+    if (menu_cooldown <= 0.0f && (in.pressed & BTN_Y)) {
         ui.drawer_open = !ui.drawer_open;
+        menu_cooldown = 0.14f;
         audio_play_sfx("bop", 0, 0.4f);
     }
 
@@ -877,11 +884,12 @@ void App::update(const GameInput &in, float dt) {
 
     // Camera orbit / tilt with Right Stick + LT/RT zoom
     float inv = ui.invert_cam ? -1.0f : 1.0f;
-    if (ui.cam_preset == CAM_CINEMATIC) {
-        target_yaw += dt * 0.14f;
-    } else {
+    if (fabsf(in.rx) > 0.05f || fabsf(in.ry) > 0.05f) {
+        if (ui.cam_preset == CAM_CINEMATIC) ui.cam_preset = CAM_DIORAMA;
         target_yaw -= in.rx * dt * 1.45f * inv;
         target_pitch = clampf(target_pitch + in.ry * dt * 0.95f * inv, 0.32f, 1.50f);
+    } else if (ui.cam_preset == CAM_CINEMATIC) {
+        target_yaw += dt * 0.14f;
     }
     target_dist = clampf(target_dist + (in.lt - in.rt) * dt * 26.0f, 8.5f, 76.0f);
 
@@ -929,7 +937,7 @@ void App::update(const GameInput &in, float dt) {
     bool draggable = (ui.tool_idx == TOOL_ROAD || ui.tool_idx == TOOL_RAILROAD || ui.tool_idx == TOOL_WIRE ||
                       ui.tool_idx == TOOL_BULLDOZER || ui.tool_idx == TOOL_PARK ||
                       ui.tool_idx == TOOL_FOREST || ui.tool_idx == TOOL_WATER || ui.tool_idx == TOOL_LAND);
-    static int last_bx = -1, last_by = -1;
+    if (!(in.held & BTN_A)) { last_bx = -1; last_by = -1; }
     bool try_build = (in.pressed & BTN_A) || (draggable && (in.held & BTN_A) && (ui.cursor_x != last_bx || ui.cursor_y != last_by));
     if (try_build) {
         last_bx = ui.cursor_x;

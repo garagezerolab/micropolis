@@ -79,6 +79,8 @@ struct App {
     // Smooth fractional cursor position
     float cur_fx = 60.0f, cur_fz = 50.0f;
     float repeat_timer = 0.0f;
+    float menu_cooldown = 0.0f;
+    int last_bx = -1, last_by = -1;
     float sim_accum = 0.0f;
     float day_phase = 0.22f;   // 0..1 (0.22 = bright morning, 0.47 = golden hour, 0.78 = night)
     float minimap_timer = 0.0f;

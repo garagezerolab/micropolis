@@ -19,12 +19,12 @@ Porting 3D in alta definizione del classico **Micropolis**, con simulazione orig
 | Muovi cursore / camera | `LS` o `D-Pad` | `WASD` o `Frecce` | `Analog` o `D-Pad` |
 | Costruisci / Conferma | `A` | `Click sx` (trascina) / `Invio` / `Spazio` | `X` (Croce) |
 | Annulla / Bulldozer | `B` | `Click dx` rapido / `Backspace` | `O` (Cerchio) |
-| Ruota / Inclina camera | `RS` | `Click dx` trascina / `Q` `E` | `SELECT + Analog / D-Pad` |
-| Zoom | `LT` / `RT` | Rotellina / `+` `-` | `SELECT + L / R` |
+| Ruota / Inclina camera | `RS` | `Click dx` trascina / `Q` `E` | Tap `SELECT` *(toggle `CAMERA`)* o tieni `SELECT` + `Analog / D-Pad` |
+| Zoom | `LT` / `RT` | Rotellina / `+` `-` | In `CAMERA` (o `SELECT +`) `L / R` |
 | Cambia strumento | `LB` / `RB` | `[` / `]` | `L` / `R` |
 | Cambia categoria | `Y` | `Tab` / `Y` | `△` (Triangolo) |
 | Ispeziona cella | `X` | `I` / `X` | `□` (Quadrato) |
-| Mappe dati / Overlay | `Back` | `O` / `M` | Tap `SELECT` |
+| Mappe dati / Overlay | `Back` | `O` / `M` | `SELECT + O` |
 | Preset camera | Click `RS` | `C` | `SELECT + △` |
 | Velocità simulazione | Click `LS` | `P` / `F` | `SELECT + □` |
 | Menu pausa | `Start` | `Esc` | `Start` |

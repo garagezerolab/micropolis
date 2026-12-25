@@ -16,4 +16,5 @@ Prima release pubblica multipiattaforma di **Micropolis 360**, porting 3D HD di 
 - **Font UI libero** [Selawik](https://github.com/microsoft/Selawik) (SIL Open Font License 1.1).
 - **Ciclo Giorno/Tramonto/Notte**, finestre illuminate notturne e foschia atmosferica.
 - **24 città classiche**, **8 scenari**, **35 SFX originali** + synth ambient, UI bilingue **IT/EN**, 4 slot di salvataggio.
-- **Sony PSP**: rendering nativo `sceGu`/`sceGum` (`480×272`, 333 MHz), texture swizzled mipmapped, atlante notturno dedicato, audio `44.1 kHz` con LUT seno `float` puro, compatibile con PSP-1000/2000/3000/Go e PPSSPP.
+- **Sony PSP**: rendering nativo `sceGu`/`sceGum` (`480×272`, 333 MHz), texture swizzled mipmapped, atlante notturno dedicato, audio `44.1 kHz` con LUT seno `float` puro, **modalità Camera 3D toggle con tap `SELECT`** (badge `CAMERA` a schermo), compatibile con PSP-1000/2000/3000/Go e PPSSPP.
+- **Windows x64**: orbita camera con tasto destro a delta pixel fluido, zoom rotellina calibrato, fix auto-repeat `WM_KEYDOWN` e `Esc` edge-triggered per menu stabili senza aperture/chiusure rapide.

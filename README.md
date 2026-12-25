@@ -58,7 +58,12 @@ Scarica gli eseguibili pronti dalla sezione **[Releases](https://github.com/gara
 | **Windows 64-bit Portatile** | `Micropolis360_Portable.exe` | Copia il singolo `.exe` ovunque e avvialo (DirectX 11, nessuna installazione) | `saves\` accanto all'`.exe` |
 | **Sony PSP** *(CFW / PPSSPP)* | `Micropolis360.iso` | Copia in `ms0:/ISO/Micropolis360.iso` (modalità UMD ISO: `Inferno` o `Sony NP9660`) | `ms0:/PSP/SAVEDATA/MICROPOLIS360/` |
 
-Per la tabella comandi completa (Controller Xbox, Tastiera/Mouse e Sony PSP con combo `SELECT`) consulta [MANUALE.md](MANUALE.md).
+Per la tabella comandi completa (Controller Xbox, Tastiera/Mouse e Sony PSP con modalità `CAMERA`) consulta [MANUALE.md](MANUALE.md).
+
+### Controlli e miglioramenti ergonomici recenti
+- **Sony PSP — Modalità Camera 3D:** premi rapidamente **`SELECT`** per attivare/disattivare la modalità **CAMERA** (badge `CAMERA` visibile in alto a destra): mentre è attiva, `Analog` / `D-Pad` ruotano e inclinano la visuale 3D e `L` / `R` regolano lo zoom senza dover tenere premuto alcun tasto. Anche tenere premuto `SELECT` funziona come scorciatoia temporanea; **`SELECT + O`** cicla le mappe dati/overlay, **`SELECT + △`** cambia preset camera e **`SELECT + □`** cambia velocità simulazione.
+- **Windows x64 — Mouse fluido e menu stabili:** rotazione con tasto destro basata su delta pixel diretto (fluida e indipendente dagli FPS) e zoom rotellina calibrato (`±2.2` per tacca). Corretto l'auto-repeat di Windows su `WM_KEYDOWN` e la gestione di `Esc`, così menu, cassetto categorie e overlay non si aprono/chiudono più accidentalmente tenendo premuto un tasto.
+- **Tutte le piattaforme:** muovere la camera manualmente esce automaticamente dal preset *Cinematica*, debounce `0.14s` sui toggle menu e reset pulito dello stato di costruzione al rilascio del tasto.
 
 ---
 

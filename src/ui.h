@@ -111,6 +111,7 @@ struct UiState {
     int new_difficulty = 0;
     int new_seed = 1;
     bool graph_120y = false;
+    bool psp_cam_mode = false;
 
     // Live camera frustum center on minimap
     float cam_target_x = 60.0f;

@@ -994,15 +994,27 @@ static GameInput gather_psp_input() {
 
     if (playing && sel) {
         g_sel_held = true;
-        if (fabsf(ax) > 0.01f || fabsf(ay) > 0.01f) { in.rx += ax * 1.2f; in.ry += ay * 1.2f; g_sel_combo = true; }
-        if (cur & PSP_CTRL_LEFT)     { in.rx -= 1.15f; g_sel_combo = true; }
-        if (cur & PSP_CTRL_RIGHT)    { in.rx += 1.15f; g_sel_combo = true; }
-        if (cur & PSP_CTRL_UP)       { in.ry += 1.10f; g_sel_combo = true; }
-        if (cur & PSP_CTRL_DOWN)     { in.ry -= 1.10f; g_sel_combo = true; }
+        if (fabsf(ax) > 0.01f || fabsf(ay) > 0.01f) { in.rx += ax * 1.35f; in.ry += ay * 1.20f; g_sel_combo = true; }
+        if (cur & PSP_CTRL_LEFT)     { in.rx -= 1.30f; g_sel_combo = true; }
+        if (cur & PSP_CTRL_RIGHT)    { in.rx += 1.30f; g_sel_combo = true; }
+        if (cur & PSP_CTRL_UP)       { in.ry += 1.15f; g_sel_combo = true; }
+        if (cur & PSP_CTRL_DOWN)     { in.ry -= 1.15f; g_sel_combo = true; }
         if (cur & PSP_CTRL_LTRIGGER) { in.lt = 0.90f; g_sel_combo = true; }
         if (cur & PSP_CTRL_RTRIGGER) { in.rt = 0.90f; g_sel_combo = true; }
         if (press & PSP_CTRL_SQUARE)   { in.pressed |= BTN_LS; g_sel_combo = true; }
         if (press & PSP_CTRL_TRIANGLE) { in.pressed |= BTN_RS; g_sel_combo = true; }
+        if (press & PSP_CTRL_CIRCLE)   { in.pressed |= BTN_BACK; g_sel_combo = true; }
+    } else if (playing && g_app.ui.psp_cam_mode) {
+        // Persistent Camera Mode (toggled with SELECT tap): Analog/D-Pad orbit, L/R zoom!
+        if (fabsf(ax) > 0.01f || fabsf(ay) > 0.01f) { in.rx += ax * 1.35f; in.ry += ay * 1.20f; }
+        if (cur & PSP_CTRL_LEFT)     in.rx -= 1.30f;
+        if (cur & PSP_CTRL_RIGHT)    in.rx += 1.30f;
+        if (cur & PSP_CTRL_UP)       in.ry += 1.15f;
+        if (cur & PSP_CTRL_DOWN)     in.ry -= 1.15f;
+        if (cur & PSP_CTRL_LTRIGGER) in.lt = 0.90f;
+        if (cur & PSP_CTRL_RTRIGGER) in.rt = 0.90f;
+        if (press & PSP_CTRL_SQUARE)   in.pressed |= BTN_X;
+        if (press & PSP_CTRL_TRIANGLE) in.pressed |= BTN_Y;
     } else {
         in.lx = ax;
         in.ly = ay;
@@ -1021,19 +1033,24 @@ static GameInput gather_psp_input() {
     }
 
     if (cur & PSP_CTRL_CROSS)  in.held |= BTN_A;
-    if (cur & PSP_CTRL_CIRCLE) in.held |= BTN_B;
+    if (!(playing && sel)) {
+        if (cur & PSP_CTRL_CIRCLE) in.held |= BTN_B;
+        if (press & PSP_CTRL_CIRCLE) in.pressed |= BTN_B;
+    }
     if (press & PSP_CTRL_CROSS)  in.pressed |= BTN_A;
-    if (press & PSP_CTRL_CIRCLE) in.pressed |= BTN_B;
     if (press & PSP_CTRL_START)  in.pressed |= BTN_START;
 
-    // Standalone SELECT tap toggles overlay heatmaps
+    // Standalone SELECT tap toggles persistent 3D Camera Mode (with HUD badge)
     if (playing && (rel & PSP_CTRL_SELECT)) {
-        if (g_sel_held && !g_sel_combo) in.pressed |= BTN_BACK;
+        if (g_sel_held && !g_sel_combo) g_app.ui.psp_cam_mode = !g_app.ui.psp_cam_mode;
         g_sel_held = false;
         g_sel_combo = false;
     } else if (!sel) {
         g_sel_held = false;
         g_sel_combo = false;
+    }
+    if (!playing && g_app.ui.screen != SCR_PLAYING) {
+        g_app.ui.psp_cam_mode = false;
     }
     return in;
 }
