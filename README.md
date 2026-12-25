@@ -24,7 +24,7 @@ Realizzato da **[Garage Zero Lab](https://github.com/garagezerolab)** · Licenza
 
 ### Caratteristiche principali
 - **48 modelli 3D** (grattacieli in vetro e Art-Deco, edifici commerciali/residenziali, fabbriche con ciminiere, stazioni, ospedale, stadio, porto, aeroporto, torri ponte, veicoli, treni, aerei, elicotteri, navi e alberi scolpiti).
-- **Godzilla 3D animato** (10 keyframe) e **tutti i 6 disastri originali** (*Incendio, Alluvione, Tornado, Terremoto, Attacco Godzilla, Fusione Nucleare*) con ripresa automatica dalla pausa e salto camera sull'evento.
+- **Mostro gigante 3D animato** (10 keyframe) e **tutti i 6 disastri originali** (*Incendio, Alluvione, Tornado, Terremoto, Attacco del Mostro, Fusione Nucleare*) con ripresa automatica dalla pausa e salto camera sull'evento.
 - **Ciclo Giorno / Tramonto / Notte** con finestre illuminate calde, fiumi con sponde sagomate, foschia atmosferica e montagne all'orizzonte.
 - **Audio integrato**: 35 effetti sonori originali Micropolis + synth pad ambient.
 - **Interfaccia bilingue IT / EN** con minimappa live, mappe dati/overlay, grafici storici (10/120 anni), bilancio, valutazione, ispettore cella e **4 slot di salvataggio**.
@@ -97,7 +97,7 @@ Genera `dist/psp/ISO/Micropolis360.iso`.
 ```text
 ├── engine/              # Motore originale MicropolisCore (C++, GPLv3)
 ├── src/                 # App condivisa, renderer Xbox 360, Win32 D3D11, PSP sceGu, UI, audio
-│   ├── generated/       # Asset binari compilati (atlanti, modelli 3D, Godzilla, font, città, SFX)
+│   ├── generated/       # Asset binari compilati (atlanti, modelli 3D, mostro, font Selawik OFL, città, SFX)
 │   └── shaders/         # Shader GLSL per Xbox 360 (Xenos)
 ├── tools/               # Script di build e pipeline asset (Python, PowerShell, Bash)
 ├── host_tests/          # Test di simulazione e preview rendering su host Linux
@@ -112,6 +112,7 @@ Genera `dist/psp/ISO/Micropolis360.iso`.
 
 ## Licenza e crediti
 
-- **Motore e codice:** derivato da [`SimHacker/micropolis`](https://github.com/SimHacker/micropolis) (*Will Wright / Don Hopkins / Electronic Arts Inc.*), distribuito secondo **GNU General Public License v3.0** ([LICENSE](LICENSE)), inclusi i **termini aggiuntivi della Sezione 7** (nessun uso del marchio *SimCity*).
+- **Motore e codice:** derivato da [`SimHacker/micropolis`](https://github.com/SimHacker/micropolis) (*Will Wright / Don Hopkins / Electronic Arts Inc.*), distribuito secondo **GNU General Public License v3.0** ([LICENSE](LICENSE)), inclusi i **termini aggiuntivi della Sezione 7**.
+- **Font UI:** [Selawik](https://github.com/microsoft/Selawik) di Microsoft Corporation, licenza **SIL Open Font License 1.1**.
 - **Asset 3D e texture:** risorse CC0 / pubbliche documentate singolarmente in [ASSETS_LICENSES.md](ASSETS_LICENSES.md).
 - **Porting HD 3D, Windows Portatile e Sony PSP:** [Garage Zero Lab](https://github.com/garagezerolab).

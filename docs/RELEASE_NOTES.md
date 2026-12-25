@@ -12,7 +12,8 @@ Prima release pubblica multipiattaforma di **Micropolis 360**, porting 3D HD di 
 
 ## Novità incluse
 - **48 modelli 3D** ottimizzati, alberi scolpiti, fiumi e ponti rimasterizzati, traffico vivente, aerei, elicotteri, navi e treni.
-- **Godzilla 3D animato** e tutti i **6 disastri originali** con salto automatico camera e ripresa dalla pausa.
+- **Mostro gigante 3D animato** e tutti i **6 disastri originali** con salto automatico camera e ripresa dalla pausa.
+- **Font UI libero** [Selawik](https://github.com/microsoft/Selawik) (SIL Open Font License 1.1).
 - **Ciclo Giorno/Tramonto/Notte**, finestre illuminate notturne e foschia atmosferica.
 - **24 città classiche**, **8 scenari**, **35 SFX originali** + synth ambient, UI bilingue **IT/EN**, 4 slot di salvataggio.
 - **Sony PSP**: rendering nativo `sceGu`/`sceGum` (`480×272`, 333 MHz), texture swizzled mipmapped, atlante notturno dedicato, audio `44.1 kHz` con LUT seno `float` puro, compatibile con PSP-1000/2000/3000/Go e PPSSPP.

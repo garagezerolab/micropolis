@@ -2,7 +2,7 @@
 
 Porting potenziato in **3D HD (1280×720)** di [`SimHacker/micropolis`](https://github.com/SimHacker/micropolis) (motore originale di Will Wright / Don Hopkins), compilato come eseguibile **Xbox 360 `.xex` nativo** tramite `xsdk` (GCC 15.3.0 `powerpc-xsdk-elf` + shader GLSL compilati per GPU Xenos con `xost`).
 
-> **Nota sulla licenza (GPLv3):** Questa è una versione modificata e portata per Xbox 360 di Micropolis, distribuita secondo i termini della GNU GPLv3 (vedi `LICENSE_GPLv3.txt`) e i termini aggiuntivi della Sezione 7 (nessun uso del marchio *SimCity*).
+> **Nota sulla licenza (GPLv3):** Questa è una versione modificata e portata per Xbox 360 di Micropolis, distribuita secondo i termini della GNU GPLv3 (vedi `LICENSE`) e i termini aggiuntivi della Sezione 7.
 
 ## Novità e miglioramenti principali
 - **Grafica 3D Diorama su GPU Xenos (720p widescreen, letterbox automatico 4:3):**
@@ -14,7 +14,7 @@ Porting potenziato in **3D HD (1280×720)** di [`SimHacker/micropolis`](https://
   - Tutte le **24 città classiche** integrate (Kyoto, Haight, Yokohama, Kowloon, Bluebird, Radial, ecc.).
   - Tutti gli **8 scenari classici** integrati (Dullsville 1900, San Francisco 1906, Hamburg 1944, Bern 1965, Tokyo 1957, Detroit 1972, Boston 2010, Rio de Janeiro 2047).
   - **35 effetti sonori originali Micropolis** (compressi in G.711 µ-law, endian-safe) con panning stereo in base alla posizione della camera + **tappeto musicale synth ambient** morbido a 48 kHz / 6 canali.
-  - **Interfaccia moderna IT / EN** (rileva automaticamente la lingua della console; modificabile in *Opzioni*) con font Segoe UI antialiased completo di accenti italiani, minimappa live interattiva, indicatori RCI, ticker notizie, pannelli Bilancio, Valutazione, Grafici storici (10/120 anni), Ispettore Zolla, Disastri e 4 slot di salvataggio (`game:\saves\`).
+  - **Interfaccia moderna IT / EN** (rileva automaticamente la lingua della console; modificabile in *Opzioni*) con font Selawik (SIL OFL 1.1) antialiased completo di accenti italiani, minimappa live interattiva, indicatori RCI, ticker notizie, pannelli Bilancio, Valutazione, Grafici storici (10/120 anni), Ispettore Zolla, Disastri e 4 slot di salvataggio (`game:\saves\`).
 
 ## Installazione su Xbox 360 (RGH / JTAG)
 1. Copia `dist/micropolis360.xex` (rinominabile in `default.xex` se vuoi lanciarlo da Aurora/Freestyle) in una cartella sull'HDD o USB della console, es. `Hdd1:\Games\Micropolis360\`.

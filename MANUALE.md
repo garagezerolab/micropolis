@@ -1,6 +1,6 @@
 # Micropolis 360 — Manuale Rapido
 
-Porting 3D in alta definizione del classico **Micropolis**, con simulazione originale `MicropolisCore`, illuminazione giorno/notte, alberi e fiumi rimasterizzati e disastri 3D (incluso **Mostro / Godzilla**), disponibile per **Xbox 360**, **Windows 64-bit Portatile** e **Sony PSP**.
+Porting 3D in alta definizione del classico **Micropolis**, con simulazione originale `MicropolisCore`, illuminazione giorno/notte, alberi e fiumi rimasterizzati e disastri 3D (incluso **Mostro Gigante**), disponibile per **Xbox 360**, **Windows 64-bit Portatile** e **Sony PSP**.
 
 ---
 
@@ -50,7 +50,7 @@ Apri `Start` (Xbox / PSP) o `Esc` (Windows) → **Controllo Disastri** per scate
 - **Alluvione**
 - **Tornado**
 - **Terremoto**
-- **Attacco Godzilla** (modello 3D animato)
+- **Attacco del Mostro** (modello 3D animato)
 - **Fusione Nucleare** *(richiede almeno una centrale nucleare in città)*
 
 > Alla selezione, la pausa viene tolta automaticamente e la telecamera si sposta sull'evento.

@@ -47,12 +47,12 @@ def find_font(candidates):
 
 def build_font_atlas():
     regular_path = find_font([
-        r"C:\Windows\Fonts\segoeui.ttf",
+        str(ROOT / "assets_src" / "fonts" / "selawik" / "selawk.ttf"),
         "/usr/share/fonts/truetype/ubuntu/Ubuntu-M.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     ])
     bold_path = find_font([
-        r"C:\Windows\Fonts\segoeuib.ttf",
+        str(ROOT / "assets_src" / "fonts" / "selawik" / "selawkb.ttf"),
         "/usr/share/fonts/truetype/ubuntu/Ubuntu-B.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     ])

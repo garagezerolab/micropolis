@@ -75,10 +75,10 @@ ISO_DIR="$ROOT/dist/psp/ISO"
 rm -rf "$ISO_ROOT"
 mkdir -p "$ISO_ROOT/PSP_GAME/SYSDIR" "$ISO_ROOT/PSP_GAME/USRDIR" "$ISO_DIR"
 
-printf 'ULES-99360|0000000000000001|0001|G' > "$ISO_ROOT/UMD_DATA.BIN"
+printf 'MICR-00360|0000000000000001|0001|G' > "$ISO_ROOT/UMD_DATA.BIN"
 mksfoex \
     -s CATEGORY=UG \
-    -s DISC_ID=ULES99360 \
+    -s DISC_ID=MICR00360 \
     -s DISC_VERSION=1.00 \
     -s PSP_SYSTEM_VER=3.90 \
     -d BOOTABLE=1 \
@@ -95,7 +95,7 @@ cp "$BUILD/micropolis360.prx" "$ISO_ROOT/PSP_GAME/SYSDIR/EBOOT.BIN"
 
 rm -f "$ISO_DIR/Micropolis360.iso"
 mkisofs -iso-level 4 -xa -N -d \
-    -V "ULES99360" -sysid "PSP GAME" -A "PSP GAME" -publisher "MICROPOLIS" \
+    -V "MICR00360" -sysid "PSP GAME" -A "PSP GAME" -publisher "MICROPOLIS" \
     -o "$ISO_DIR/Micropolis360.iso" "$ISO_ROOT"
 ls -lh "$ISO_DIR/Micropolis360.iso"
 echo "ISO bytes: $(stat -c%s "$ISO_DIR/Micropolis360.iso") (mod 2048 = $(($(stat -c%s "$ISO_DIR/Micropolis360.iso") % 2048)))"
