@@ -616,6 +616,10 @@ static void draw_title(UiBuilder &b, const UiState &ui) {
     b.text(54.0f, 92.0f, "MICROPOLIS", true, 1.48f, rgba(COL_TEXT, 1.0f));
 #ifdef PSP_BUILD
     b.text(56.0f, 142.0f, "PSP", true, 1.90f, rgba(COL_ACCENT, 1.0f));
+#elif defined(_WIN32)
+    b.text(56.0f, 148.0f, "WINDOWS", true, 1.38f, rgba(COL_ACCENT, 1.0f));
+#elif defined(LINUX_BUILD)
+    b.text(56.0f, 146.0f, "LINUX", true, 1.55f, rgba(COL_ACCENT, 1.0f));
 #else
     b.text(56.0f, 142.0f, "360", true, 1.90f, rgba(COL_ACCENT, 1.0f));
 #endif
@@ -652,6 +656,10 @@ static void draw_pause(UiBuilder &b, const UiState &ui) {
     b.glass_panel(440.0f, 92.0f, 400.0f, 540.0f, 16.0f, COL_ACCENT, 0.94f);
 #ifdef PSP_BUILD
     b.text_center(640.0f, 114.0f, "MICROPOLIS PSP", true, 0.92f, rgba(COL_TEXT, 1.0f));
+#elif defined(_WIN32)
+    b.text_center(640.0f, 114.0f, "MICROPOLIS WINDOWS", true, 0.90f, rgba(COL_TEXT, 1.0f));
+#elif defined(LINUX_BUILD)
+    b.text_center(640.0f, 114.0f, "MICROPOLIS LINUX", true, 0.92f, rgba(COL_TEXT, 1.0f));
 #else
     b.text_center(640.0f, 114.0f, "MICROPOLIS 360", true, 0.92f, rgba(COL_TEXT, 1.0f));
 #endif

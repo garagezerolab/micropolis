@@ -540,11 +540,15 @@ const char *loc_str(Language lang, StringId id) {
     case STR_BUDGET_HINT:    return (l == LANG_EN) ? "Up/Down select  •  L/R adjust  •  X apply  •  O close" : "Su/Giù seleziona  •  Sx/Dx regola  •  X applica  •  O chiudi";
     case STR_NEW_REGEN:      return (l == LANG_EN) ? "[]: New Terrain" : "[]: Rigenera Mappa";
     case STR_NEW_START:      return (l == LANG_EN) ? "X: Found City" : "X: Fonda Città";
-    case STR_HINT_MAIN:      return (l == LANG_EN) ? "Analog Move  •  X Build  •  [] Query  •  L/R Tools  •  /\\ Drawer  •  SEL+Stick Orbit  •  Start Menu" : "Analog Muovi  •  X Costruisci  •  [] Info  •  L/R Strumenti  •  /\\ Categorie  •  SEL+Stick Ruota  •  Start Menu";
+    case STR_HINT_MAIN:      return (l == LANG_EN) ? "Analog Move  •  X Build  •  [] Query  •  L/R Tools  •  /\\ Drawer  •  SEL Cam  •  Start Menu" : "Analog Muovi  •  X Costruisci  •  [] Info  •  L/R Strumenti  •  /\\ Categorie  •  SEL Cam  •  Start Menu";
     case STR_HINT_MENU:      return (l == LANG_EN) ? "D-Pad Move  •  X Select  •  O Back" : "D-Pad Muovi  •  X Conferma  •  O Indietro";
     case STR_HINT_BACK:      return (l == LANG_EN) ? "O Back" : "O Indietro";
     default: break;
     }
+#elif defined(_WIN32)
+    if (id == STR_TITLE_SUBTITLE) return (l == LANG_EN) ? "HD 3D Edition for Windows x64" : "Edizione HD 3D per Windows x64";
+#elif defined(LINUX_BUILD)
+    if (id == STR_TITLE_SUBTITLE) return (l == LANG_EN) ? "HD 3D Edition for Linux x64" : "Edizione HD 3D per Linux x64";
 #endif
     return STRINGS[l][id];
 }

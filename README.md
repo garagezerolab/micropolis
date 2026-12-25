@@ -28,7 +28,7 @@ Built by **[Garage Zero Lab](https://github.com/garagezerolab)** · Licensed und
 - **Real-time Day / Sunset / Night cycle** with warm illuminated windows, shaped riverbanks, atmospheric haze, and mountain horizon layers.
 - **Built-in audio:** 35 original Micropolis sound effects + gentle ambient synth pad.
 - **Bilingual UI (English / Italian)** with live interactive minimap, RCI demand bars, news ticker, budget, evaluation, 10/120-year history graphs, tile inspector, and **4 save slots**.
-- **Single-file, self-contained builds** on every platform (no external asset folders required).
+- **Single-file, self-contained builds** with **platform-aware branding** (`MICROPOLIS 360` on Xbox 360, `MICROPOLIS WINDOWS` on Windows x64 Portable, `MICROPOLIS LINUX` via `LINUX_BUILD`, and `MICROPOLIS PSP` on Sony PSP).
 - **Open-source UI font:** [Selawik](https://github.com/microsoft/Selawik) (*SIL Open Font License 1.1*).
 
 ---

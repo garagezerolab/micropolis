@@ -358,7 +358,7 @@ static ID3DBlob *compile_hlsl(const char *src, const char *profile, const char *
         char msg[1024];
         snprintf(msg, sizeof(msg), "Shader compile failed (%s):\n%s",
                  label, err ? (const char *)err->GetBufferPointer() : "unknown");
-        MessageBoxA(nullptr, msg, "Micropolis 360 Shader Error", MB_ICONERROR);
+        MessageBoxA(nullptr, msg, "Micropolis Windows Shader Error", MB_ICONERROR);
         safe_release(err);
         safe_release(code);
         return nullptr;
@@ -1418,7 +1418,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int nCmdShow) {
     int sx = (GetSystemMetrics(SM_CXSCREEN) - ww) / 2;
     int sy = (GetSystemMetrics(SM_CYSCREEN) - wh) / 2;
     g_d3d.hwnd = CreateWindowExA(0, wc.lpszClassName,
-        "Micropolis 360 - Windows Portable Edition (WASD/Mouse/Xbox Pad | Esc=Menu | F11=Fullscreen)",
+        "Micropolis Windows - x64 Portable Edition (WASD/Mouse/Xbox Pad | Esc=Menu | F11=Fullscreen)",
         style, std::max(0, sx), std::max(0, sy), ww, wh, nullptr, nullptr, hInst, nullptr);
     if (!g_d3d.hwnd) return 1;
 
@@ -1437,7 +1437,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int nCmdShow) {
     if (FAILED(D3D11CreateDeviceAndSwapChain(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, 0,
                                              fls, 1, D3D11_SDK_VERSION, &scd, &g_d3d.swap,
                                              &g_d3d.dev, &fl_out, &g_d3d.ctx))) {
-        MessageBoxA(nullptr, "Direct3D 11 device creation failed.", "Micropolis 360", MB_ICONERROR);
+        MessageBoxA(nullptr, "Direct3D 11 device creation failed.", "Micropolis Windows", MB_ICONERROR);
         return 1;
     }
 
@@ -1447,7 +1447,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int nCmdShow) {
         g_d3d.msaa_count = 4; g_d3d.msaa_quality = q - 1;
     }
     if (!create_render_targets(SCREEN_W, SCREEN_H) || !init_shaders_and_states() || !init_assets_and_buffers()) {
-        MessageBoxA(nullptr, "Failed to initialize graphics or embedded assets.", "Micropolis 360", MB_ICONERROR);
+        MessageBoxA(nullptr, "Failed to initialize graphics or embedded assets.", "Micropolis Windows", MB_ICONERROR);
         cleanup();
         return 1;
     }
