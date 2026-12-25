@@ -1,0 +1,34 @@
+# Build outputs & compiled binaries (publish via GitHub Releases)
+build_preview/
+build_win64/
+build_shader_check/
+dist/
+*.o
+*.obj
+*.res
+*.elf
+*.prx
+*.xex
+*.exe
+*.iso
+*.PBP
+*.pbp
+*.log
+
+# External / raw working trees & downloaded sources
+upstream/
+assets_src/
+
+# Runtime save data
+saves/
+
+# Python / OS / IDE noise
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
