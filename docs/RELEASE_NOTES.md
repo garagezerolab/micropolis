@@ -1,20 +1,19 @@
 # Micropolis 360 — v1.0.0 (Garage Zero Lab)
 
-Prima release pubblica multipiattaforma di **Micropolis 360**, porting 3D HD di `SimHacker/micropolis` (`MicropolisCore`, GPLv3).
+First public multi-platform release of **Micropolis 360**, an open-source 3D diorama port of `SimHacker/micropolis` (`MicropolisCore`, GPLv3).
 
-## Asset da allegare alla GitHub Release
-| File | Percorso locale | Descrizione |
+## Release Assets
+| File | Platform | Description |
 | :--- | :--- | :--- |
-| `micropolis360.xex` | `dist/micropolis360.xex` | Eseguibile nativo **Xbox 360** (RGH/JTAG/Xenia), self-contained |
-| `Micropolis360_Portable.exe` | `dist/Micropolis360_Portable.exe` | **Windows x64 Portatile** (DirectX 11, 4× MSAA, solo DLL di sistema) |
-| `Micropolis360.iso` | `dist/psp/ISO/Micropolis360.iso` | **Sony PSP** UMD ISO-9660 XA homebrew (100% open-source GPLv3, `PSP_SYSTEM_VER=3.90`) |
-| `locandina_micropolis360.png` | `dist/locandina_micropolis360.png` | Locandina promozionale ufficiale (864×1152) |
+| `micropolis360.xex` | **Xbox 360** *(RGH / JTAG / Xenia)* | Native PPC self-contained executable (`1280×720`, direct-to-eDRAM 2-pass Xenos renderer) |
+| `Micropolis360_Portable.exe` | **Windows x64 Portable** | Single-file executable (DirectX 11, `4× MSAA`, static CRT, XInput + Mouse/Keyboard) |
+| `Micropolis360.iso` | **Sony PSP** *(CFW / PPSSPP)* | Bootable UMD ISO-9660 XA homebrew image (`MICR00360`, `PSP_SYSTEM_VER=3.90`, no `;1` suffixes) |
+| `locandina_micropolis360.png` | **All platforms** | Official unified English promotional poster |
 
-## Novità incluse
-- **48 modelli 3D** ottimizzati, alberi scolpiti, fiumi e ponti rimasterizzati, traffico vivente, aerei, elicotteri, navi e treni.
-- **Mostro gigante 3D animato** e tutti i **6 disastri originali** con salto automatico camera e ripresa dalla pausa.
-- **Font UI libero** [Selawik](https://github.com/microsoft/Selawik) (SIL Open Font License 1.1).
-- **Ciclo Giorno/Tramonto/Notte**, finestre illuminate notturne e foschia atmosferica.
-- **24 città classiche**, **8 scenari**, **35 SFX originali** + synth ambient, UI bilingue **IT/EN**, 4 slot di salvataggio.
-- **Sony PSP**: rendering nativo `sceGu`/`sceGum` (`480×272`, 333 MHz), texture swizzled mipmapped, atlante notturno dedicato, audio `44.1 kHz` con LUT seno `float` puro, **modalità Camera 3D toggle con tap `SELECT`** (badge `CAMERA` a schermo), compatibile con PSP-1000/2000/3000/Go e PPSSPP.
-- **Windows x64**: orbita camera con tasto destro a delta pixel fluido, zoom rotellina calibrato, fix auto-repeat `WM_KEYDOWN` e `Esc` edge-triggered per menu stabili senza aperture/chiusure rapide.
+## Highlights
+- **48 3D models**, sculpted trees, shaped riverbanks & bridges, animated traffic, planes, helicopters, ships, and trains.
+- **Animated 3D giant monster** (10 keyframes) and **all 6 original disasters** with auto-unpause and camera focus.
+- **Day / Sunset / Night cycle**, warm night windows, and atmospheric mountain haze.
+- **24 classic cities**, **8 classic scenarios**, **35 original SFX** + ambient synth, bilingual **EN/IT** UI with **Selawik 1.01 (SIL OFL 1.1)** font, and 4 save slots.
+- **Sony PSP:** native `sceGu`/`sceGum` (`480×272`, 333 MHz), swizzled mipmaps, night atlas, pure-`float` LUT `44.1 kHz` audio, and **toggleable `CAMERA` mode (`SELECT` tap)** with visible on-screen badge.
+- **Windows x64:** smooth pixel-delta right-click camera orbit, calibrated wheel zoom, and fixed `WM_KEYDOWN` auto-repeat + edge-triggered `Esc` so menus never flicker.

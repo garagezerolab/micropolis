@@ -1,44 +1,45 @@
 <div align="center">
 
-<img src="docs/locandina.png" alt="Micropolis 360 Poster" width="320" />
+<img src="docs/locandina.png" alt="Micropolis 360 Poster" width="340" />
 
 # Micropolis 360
 
-**Porting 3D HD di [SimHacker/micropolis](https://github.com/SimHacker/micropolis) per Xbox 360, Windows x64 Portatile e Sony PSP**
+**Open-source 3D diorama port of [SimHacker/micropolis](https://github.com/SimHacker/micropolis) for Xbox 360, Windows x64 Portable, and Sony PSP**
 
-Realizzato da **[Garage Zero Lab](https://github.com/garagezerolab)** · Licenza **GNU GPLv3**
+Built by **[Garage Zero Lab](https://github.com/garagezerolab)** · Licensed under **GNU GPLv3**
 
-![Platforms](https://img.shields.io/badge/piattaforme-Xbox%20360%20%7C%20Windows%20x64%20%7C%20PSP-0ea5e9)
-![License](https://img.shields.io/badge/licenza-GPLv3-green)
-![Engine](https://img.shields.io/badge/motore-MicropolisCore%20C%2B%2B-orange)
+![Platforms](https://img.shields.io/badge/platforms-Xbox%20360%20%7C%20Windows%20x64%20%7C%20PSP-0ea5e9)
+![License](https://img.shields.io/badge/license-GPLv3-green)
+![Engine](https://img.shields.io/badge/engine-MicropolisCore%20C%2B%2B-orange)
 
-[Scarica (Releases)](https://github.com/garagezerolab/micropolis-360/releases) · [Manuale Rapido](MANUALE.md) · [Licenze Asset](ASSETS_LICENSES.md)
+[Downloads (Releases)](https://github.com/garagezerolab/micropolis-360/releases) · [Manual (IT)](MANUALE.md) · [Asset Licenses](ASSETS_LICENSES.md)
 
 </div>
 
 ---
 
-## Panoramica
+## Overview
 
-**Micropolis 360** porta il classico motore di simulazione urbana open-source **`MicropolisCore`** (Will Wright / Don Hopkins) in un mondo **3D diorama** moderno, mantenendo al 100% le meccaniche, il bilanciamento, le **24 città classiche** e gli **8 scenari originali**.
+**Micropolis 360** brings the classic open-source **`MicropolisCore`** city-building simulation (*Will Wright / Don Hopkins*) into a modern **3D diorama** world while keeping 100% of the original mechanics, balance, **24 classic cities**, and **8 classic scenarios**.
 
-### Caratteristiche principali
-- **48 modelli 3D** (grattacieli in vetro e Art-Deco, edifici commerciali/residenziali, fabbriche con ciminiere, stazioni, ospedale, stadio, porto, aeroporto, torri ponte, veicoli, treni, aerei, elicotteri, navi e alberi scolpiti).
-- **Mostro gigante 3D animato** (10 keyframe) e **tutti i 6 disastri originali** (*Incendio, Alluvione, Tornado, Terremoto, Attacco del Mostro, Fusione Nucleare*) con ripresa automatica dalla pausa e salto camera sull'evento.
-- **Ciclo Giorno / Tramonto / Notte** con finestre illuminate calde, fiumi con sponde sagomate, foschia atmosferica e montagne all'orizzonte.
-- **Audio integrato**: 35 effetti sonori originali Micropolis + synth pad ambient.
-- **Interfaccia bilingue IT / EN** con minimappa live, mappe dati/overlay, grafici storici (10/120 anni), bilancio, valutazione, ispettore cella e **4 slot di salvataggio**.
-- **Single-file self-contained** su ogni piattaforma (nessun file esterno richiesto per avviare il gioco).
+### Key Features
+- **48 3D models** (glass & art-deco skyscrapers, commercial and residential buildings, factories with chimneys, stations, hospital, stadium, seaport, airport, suspension bridge towers, vehicles, trains, airplanes, helicopters, ships, and sculpted trees).
+- **Animated 3D giant monster** (10 keyframes) and **all 6 original disasters** (*Fire, Flood, Tornado, Earthquake, Monster Attack, Nuclear Meltdown*) with automatic unpause and camera focus on the event.
+- **Real-time Day / Sunset / Night cycle** with warm illuminated windows, shaped riverbanks, atmospheric haze, and mountain horizon layers.
+- **Built-in audio:** 35 original Micropolis sound effects + gentle ambient synth pad.
+- **Bilingual UI (English / Italian)** with live interactive minimap, RCI demand bars, news ticker, budget, evaluation, 10/120-year history graphs, tile inspector, and **4 save slots**.
+- **Single-file, self-contained builds** on every platform (no external asset folders required).
+- **Open-source UI font:** [Selawik](https://github.com/microsoft/Selawik) (*SIL Open Font License 1.1*).
 
 ---
 
-## Screenshot
+## Screenshots
 
-| Xbox 360 (Giorno) | Xbox 360 (Notte) |
+| Xbox 360 (Day) | Xbox 360 (Night) |
 | :---: | :---: |
-| ![Xbox 360 Giorno](docs/screenshots/xbox360_day.png) | ![Xbox 360 Notte](docs/screenshots/xbox360_night.png) |
+| ![Xbox 360 Day](docs/screenshots/xbox360_day.png) | ![Xbox 360 Night](docs/screenshots/xbox360_night.png) |
 
-| Windows x64 Portatile (DirectX 11, 4× MSAA) | Sony PSP (Titolo — `480×272`) |
+| Windows x64 Portable (DirectX 11, 4× MSAA) | Sony PSP (Title — `480×272`) |
 | :---: | :---: |
 | ![Windows Portable](docs/screenshots/windows_portable.png) | ![PSP Title](docs/screenshots/psp_title.png) |
 
@@ -48,26 +49,92 @@ Realizzato da **[Garage Zero Lab](https://github.com/garagezerolab)** · Licenza
 
 ---
 
-## Download & Installazione
+## Releases & How Each Platform Works
 
-Scarica gli eseguibili pronti dalla sezione **[Releases](https://github.com/garagezerolab/micropolis-360/releases)**:
+Download the latest binaries from **[Releases](https://github.com/garagezerolab/micropolis-360/releases)**. Each release is completely self-contained and embeds all assets, cities, scenarios, sound effects, and fonts.
 
-| Piattaforma | File | Installazione | Salvataggi |
+| Platform | Release File | Runtime / Tech | Save Location |
 | :--- | :--- | :--- | :--- |
-| **Xbox 360** *(RGH / JTAG / Xenia)* | `micropolis360.xex` | Copia in `Hdd1:\Games\Micropolis360\` e avvia da Aurora/Freestyle/XeXMenu | `game:\saves\` |
-| **Windows 64-bit Portatile** | `Micropolis360_Portable.exe` | Copia il singolo `.exe` ovunque e avvialo (DirectX 11, nessuna installazione) | `saves\` accanto all'`.exe` |
-| **Sony PSP** *(CFW / PPSSPP)* | `Micropolis360.iso` | Copia in `ms0:/ISO/Micropolis360.iso` (modalità UMD ISO: `Inferno` o `Sony NP9660`) | `ms0:/PSP/SAVEDATA/MICROPOLIS360/` |
-
-Per la tabella comandi completa (Controller Xbox, Tastiera/Mouse e Sony PSP con modalità `CAMERA`) consulta [MANUALE.md](MANUALE.md).
-
-### Controlli e miglioramenti ergonomici recenti
-- **Sony PSP — Modalità Camera 3D:** premi rapidamente **`SELECT`** per attivare/disattivare la modalità **CAMERA** (badge `CAMERA` visibile in alto a destra): mentre è attiva, `Analog` / `D-Pad` ruotano e inclinano la visuale 3D e `L` / `R` regolano lo zoom senza dover tenere premuto alcun tasto. Anche tenere premuto `SELECT` funziona come scorciatoia temporanea; **`SELECT + O`** cicla le mappe dati/overlay, **`SELECT + △`** cambia preset camera e **`SELECT + □`** cambia velocità simulazione.
-- **Windows x64 — Mouse fluido e menu stabili:** rotazione con tasto destro basata su delta pixel diretto (fluida e indipendente dagli FPS) e zoom rotellina calibrato (`±2.2` per tacca). Corretto l'auto-repeat di Windows su `WM_KEYDOWN` e la gestione di `Esc`, così menu, cassetto categorie e overlay non si aprono/chiudono più accidentalmente tenendo premuto un tasto.
-- **Tutte le piattaforme:** muovere la camera manualmente esce automaticamente dal preset *Cinematica*, debounce `0.14s` sui toggle menu e reset pulito dello stato di costruzione al rilascio del tasto.
+| **Xbox 360** *(RGH / JTAG / Xenia)* | `micropolis360.xex` | Native PPC `xsdk` + ATI Xenos GLSL shaders (`1280×720`, direct-to-eDRAM 2-pass) | `game:\saves\` |
+| **Windows x64 Portable** | `Micropolis360_Portable.exe` | Native Direct3D 11 (`4× MSAA`), static CRT (`/MT`), WinMM audio, XInput + Mouse/Keyboard | `saves\` next to the `.exe` |
+| **Sony PSP** *(CFW / PPSSPP)* | `Micropolis360.iso` | Native `sceGu`/`sceGum` VFPU (`480×272`, 333 MHz), swizzled mipmaps, `44.1 kHz` float-LUT audio | `ms0:/PSP/SAVEDATA/MICROPOLIS360/` |
 
 ---
 
-## Compilazione dai sorgenti
+### 1. Xbox 360 (`micropolis360.xex`)
+- **How it works:** A native unsigned Xbox 360 executable compiled with `xsdk` (GCC `powerpc-xsdk-elf` + VMX128 optimizations) targeting real RGH/JTAG consoles and Xenia Canary. All textures, 3D models, cubemaps, shaders, cities, scenarios, and SFX are embedded directly inside the `.xex` (~24 MiB).
+- **Installation:** Copy `micropolis360.xex` (you may rename it to `default.xex`) into a folder on HDD/USB (e.g. `Hdd1:\Games\Micropolis360\`) and launch it from Aurora, Freestyle Dash, or XeXMenu.
+- **Saves:** Automatically stored in `game:\saves\` (up to 4 slots). *(Note: Xenia may treat `game:\` as read-only depending on configuration.)*
+- **Controls (Xbox 360 Controller):**
+  - `LS` / `D-Pad`: Move cursor (camera-relative)
+  - `RS`: Orbit / tilt 3D camera
+  - `LT` / `RT`: Zoom out / in
+  - `RS Click`: Cycle camera preset (*Diorama 3D / Isometric / Top-Down / Cinematic*)
+  - `LS Click`: Cycle simulation speed (*Pause / 1× / 2× / 3×*)
+  - `A`: Build / drag-paint roads, rails, power lines, bulldozer, parks
+  - `B`: Quick-switch to Bulldozer (or Back in menus)
+  - `X`: Inspect tile (Query)
+  - `LB` / `RB`: Previous / next tool
+  - `Y`: Toggle quick category drawer
+  - `Back`: Cycle data overlay maps (*Power, Population, Land Value, Crime, Pollution, Traffic, Fire/Police, Growth*)
+  - `Start`: Pause menu (*Budget, Evaluation, Graphs, Disasters, Save/Load, Options*)
+
+---
+
+### 2. Windows x64 Portable (`Micropolis360_Portable.exe`)
+- **How it works:** A single portable 64-bit Windows executable (~24 MiB) with **zero installer** and **no external DLLs** beyond standard Windows components (`d3d11.dll`, `D3DCOMPILER_47.dll`, `XINPUT9_1_0.dll`, `WINMM.dll`). Runs with **Direct3D 11 + `4× MSAA`** and supports both **Keyboard/Mouse** and **Xbox Controllers (XInput)**.
+- **Installation:** Place `Micropolis360_Portable.exe` in any writable folder and double-click to launch.
+- **Saves:** Stored in a `saves\` subfolder automatically created next to the `.exe`.
+- **Recent Input Improvements:**
+  - Smooth **pixel-delta right-click camera orbit** (frame-rate independent, no excessive acceleration).
+  - Calibrated **mouse-wheel zoom** (`±2.2` units per notch).
+  - Filtered `WM_KEYDOWN` auto-repeat and edge-triggered `Esc` handling so menus, drawers, and overlays never flicker open/closed when holding a key.
+- **Controls (Keyboard & Mouse):**
+  - `WASD` / `Arrow keys`: Move cursor (camera-relative)
+  - `Left-Click` (hold & drag): Build / paint tools
+  - `Right-Click` (drag): Smoothly orbit & tilt the 3D camera
+  - `Right-Click` (quick tap) / `Backspace`: Bulldozer / Back in menus
+  - `Mouse Wheel` / `+` `-`: Zoom in / out
+  - `Q` / `E`: Rotate camera left / right
+  - `[` / `]`: Previous / next tool
+  - `Tab` / `Y`: Toggle quick category drawer
+  - `I` / `X`: Inspect tile (Query)
+  - `O` / `M`: Cycle data overlay maps
+  - `C`: Cycle camera preset
+  - `P` / `F`: Cycle simulation speed
+  - `Esc`: Pause menu / Back
+  - `F11` / `Alt + Enter`: Toggle borderless fullscreen
+
+---
+
+### 3. Sony PSP (`Micropolis360.iso`)
+- **How it works:** A native homebrew UMD ISO image (`MICR00360`, `PSP_SYSTEM_VER=3.90`, built with `mkisofs -iso-level 4 -xa -N -d` without `;1` version suffixes for real-hardware `isofs.prx` compatibility). Runs at **333 MHz** using the PSP `sceGu`/`sceGum` VFPU pipeline (`480×272`), swizzled mipmapped textures, a dedicated night-window atlas, an LRU chunk cache, and pure-`float` sine LUT `44.1 kHz` audio.
+- **Installation:** Copy `Micropolis360.iso` to `ms0:/ISO/Micropolis360.iso` on your PSP-1000/2000/3000/Go (CFW — UMD ISO mode: `Inferno` or `Sony NP9660`) or open it directly in **PPSSPP**. *(Note: only the open-source `Micropolis360.iso` is published in Releases.)*
+- **Saves:** Redirected automatically from read-only `disc0:` to `ms0:/PSP/SAVEDATA/MICROPOLIS360/` (with `ef0:` fallback for PSP Go internal storage).
+- **Controls (PSP + Dedicated Camera Mode):**
+  - `Analog` / `D-Pad`: Move cursor (**or orbit/tilt 3D camera when `CAMERA` mode is active**)
+  - **Tap `SELECT`**: Toggle persistent **`CAMERA` mode** (shown as a cyan **`CAMERA`** badge in the top-right corner — while active, `Analog`/`D-Pad` rotate & tilt the 3D camera and `L`/`R` zoom in/out with no need to hold any button!)
+  - **Hold `SELECT` + `Analog` / `D-Pad` / `L` / `R`**: Momentary camera orbit & zoom
+  - **`SELECT` + `O`**: Cycle data overlay maps
+  - **`SELECT` + `△`**: Cycle camera preset
+  - **`SELECT` + `□`**: Cycle simulation speed
+  - `L` / `R`: Previous / next tool (when not in `CAMERA` mode)
+  - `X` (Cross): Build / Confirm
+  - `O` (Circle): Bulldozer / Back
+  - `□` (Square): Inspect tile (Query)
+  - `△` (Triangle): Toggle category drawer
+  - `Start`: Pause menu
+
+---
+
+## Shared Cross-Platform Improvements
+- Moving the camera manually automatically exits the *Cinematic* auto-orbit preset so player input always wins.
+- `0.14 s` menu/drawer toggle debounce prevents accidental double-toggles across all platforms.
+- Clean build-state reset when releasing the build button.
+
+---
+
+## Building from Source
 
 ### Xbox 360 (`xsdk`, WSL Ubuntu 22.04)
 ```bash
@@ -79,45 +146,45 @@ cmake -S . -B /root/micropolis360-build -G Ninja \
 cmake --build /root/micropolis360-build
 ```
 
-### Windows x64 Portatile (MSVC 2022 Community)
+### Windows x64 Portable (MSVC 2022 Community)
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools/build_win64.ps1
 ```
-Genera `dist/Micropolis360_Portable.exe` con CRT statico (`/MT`), Direct3D 11, `4× MSAA`, audio WinMM, XInput e Mouse/Tastiera.
+Outputs `dist/Micropolis360_Portable.exe`.
 
 ### Sony PSP (`pspdev` v20241031, WSL Ubuntu 22.04)
 ```bash
-# Se rigeneri gli asset PSP offline:
+# Optional: regenerate offline PSP asset pack
 python3 tools/build_psp_assets.py
 
-# Compila Micropolis360.iso (ISO-9660 XA senza suffissi ;1):
+# Build bootable ISO-9660 XA image (MICR00360, no ;1 suffixes)
 bash tools/build_psp.sh
 ```
-Genera `dist/psp/ISO/Micropolis360.iso`.
+Outputs `dist/psp/ISO/Micropolis360.iso`.
 
 ---
 
-## Struttura del repository
+## Repository Layout
 
 ```text
-├── engine/              # Motore originale MicropolisCore (C++, GPLv3)
-├── src/                 # App condivisa, renderer Xbox 360, Win32 D3D11, PSP sceGu, UI, audio
-│   ├── generated/       # Asset binari compilati (atlanti, modelli 3D, mostro, font Selawik OFL, città, SFX)
-│   └── shaders/         # Shader GLSL per Xbox 360 (Xenos)
-├── tools/               # Script di build e pipeline asset (Python, PowerShell, Bash)
-├── host_tests/          # Test di simulazione e preview rendering su host Linux
-├── docs/                # Locandina e screenshot showcase
-├── MANUALE.md           # Manuale rapido IT (tutte le piattaforme)
-├── README_IT.md         # Note storiche build Xbox 360
-├── ASSETS_LICENSES.md   # Elenco completo e licenze (CC0) degli asset 3D/texture
+├── engine/              # Original MicropolisCore simulation (C++, GPLv3)
+├── src/                 # Shared app, Xbox 360 / Win32 D3D11 / PSP sceGu renderers, UI, audio
+│   ├── generated/       # Compiled binary assets (atlases, 3D models, monster, Selawik OFL font, cities, SFX)
+│   └── shaders/         # Xbox 360 GLSL shaders (Xenos)
+├── tools/               # Build & offline asset pipeline scripts (Python, PowerShell, Bash)
+├── host_tests/          # Headless Linux simulation tests & preview tools
+├── docs/                # Unified game poster, screenshots, and release notes
+├── MANUALE.md           # Quick-start manual (Italian)
+├── README_IT.md         # Historical Xbox 360 build notes (Italian)
+├── ASSETS_LICENSES.md   # Full CC0 / SIL OFL 1.1 asset & font catalog
 └── LICENSE              # GNU General Public License v3.0
 ```
 
 ---
 
-## Licenza e crediti
+## License & Credits
 
-- **Motore e codice:** derivato da [`SimHacker/micropolis`](https://github.com/SimHacker/micropolis) (*Will Wright / Don Hopkins / Electronic Arts Inc.*), distribuito secondo **GNU General Public License v3.0** ([LICENSE](LICENSE)), inclusi i **termini aggiuntivi della Sezione 7**.
-- **Font UI:** [Selawik](https://github.com/microsoft/Selawik) di Microsoft Corporation, licenza **SIL Open Font License 1.1**.
-- **Asset 3D e texture:** risorse CC0 / pubbliche documentate singolarmente in [ASSETS_LICENSES.md](ASSETS_LICENSES.md).
-- **Porting HD 3D, Windows Portatile e Sony PSP:** [Garage Zero Lab](https://github.com/garagezerolab).
+- **Core engine:** Derived from [`SimHacker/micropolis`](https://github.com/SimHacker/micropolis) (*Will Wright / Don Hopkins / Electronic Arts Inc.*), distributed under **GNU General Public License v3.0** ([LICENSE](LICENSE)), including **Section 7 additional terms**.
+- **UI font:** [Selawik 1.01](https://github.com/microsoft/Selawik) by Microsoft Corporation, licensed under **SIL Open Font License 1.1**.
+- **3D models, textures & HDRIs:** CC0 / open resources documented individually in [ASSETS_LICENSES.md](ASSETS_LICENSES.md).
+- **3D HD port, Windows Portable & Sony PSP editions:** [Garage Zero Lab](https://github.com/garagezerolab).
