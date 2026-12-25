@@ -57,12 +57,12 @@ It brings the original open-source **`MicropolisCore`** city-building simulation
 
 Each release binary is completely self-contained and embeds all textures, 3D models, cities, scenarios, sound effects, and fonts (no external asset folders required).
 
-| Platform | Release File | Runtime / Tech | Save Location |
-| :--- | :--- | :--- | :--- |
-| **Xbox 360** *(RGH / JTAG / Xenia)* | `micropolis_xbox360.xex` | Native PPC `xsdk` + ATI Xenos GLSL shaders (`1280×720`, direct-to-eDRAM 2-pass) | `game:\saves\` |
-| **Windows x64 Portable** | `Micropolis_Windows_x64.exe` | Native Direct3D 11 (`4× MSAA`), static CRT (`/MT`), WinMM audio, XInput + Mouse/Keyboard | `saves\` next to the `.exe` |
-| **Linux x64 Portable** | `Micropolis_Linux_x64` | Native SDL2 + OpenGL 2.1 (`1280×720`, resizable, 2048px decoded textures + night atlas), `48 kHz` audio | `saves/` next to the binary |
-| **Sony PSP** *(CFW / PPSSPP)* | `Micropolis_PSP.iso` | Native `sceGu`/`sceGum` VFPU (`480×272`, 333 MHz), swizzled mipmaps, `44.1 kHz` float-LUT audio | `ms0:/PSP/SAVEDATA/MICROPOLIS360/` |
+| Platform | Release File | Runtime / Tech |
+| :--- | :--- | :--- |
+| **Xbox 360** *(RGH / JTAG / Xenia)* | `micropolis_xbox360.xex` | Native PPC `xsdk` + ATI Xenos GLSL shaders (`1280×720`, direct-to-eDRAM 2-pass) |
+| **Windows x64 Portable** | `Micropolis_Windows_x64.exe` | Native Direct3D 11 (`4× MSAA`), static CRT (`/MT`), WinMM audio, XInput + Mouse/Keyboard |
+| **Linux x64 Portable** | `Micropolis_Linux_x64` | Native SDL2 + OpenGL 2.1 (`1280×720`, resizable, 2048px decoded textures + night atlas), `48 kHz` audio |
+| **Sony PSP** *(CFW / PPSSPP)* | `Micropolis_PSP.iso` | Native `sceGu`/`sceGum` VFPU (`480×272`, 333 MHz), swizzled mipmaps, `44.1 kHz` float-LUT audio |
 
 ---
 
