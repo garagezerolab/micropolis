@@ -31,20 +31,23 @@ It brings the original open-source **`MicropolisCore`** city-building simulation
 
 ## Real Screenshots
 
-### Xbox 360 (`1280×720`)
+### Xbox 360 (`micropolis360.xex`)
 | Day | Night |
 | :---: | :---: |
 | ![Xbox 360 Day](docs/screenshots/xbox360_day.png) | ![Xbox 360 Night](docs/screenshots/xbox360_night.png) |
 
-### Windows x64 Portable (`1600×900`, DirectX 11, 4× MSAA)
-| Title Screen | Gameplay |
+### Windows x64 Portable (`Micropolis360_Portable.exe`, `1600×900`, DirectX 11, 4× MSAA)
+| Title Screen (`MICROPOLIS WINDOWS`) | Gameplay (New City) |
 | :---: | :---: |
 | ![Windows Title](docs/screenshots/windows_title.png) | ![Windows Gameplay](docs/screenshots/windows_portable.png) |
 
-### Sony PSP (`480×272`, native `sceGu`/`sceGum`)
-| Title Screen | Gameplay |
+### Sony PSP (`Micropolis360.iso`, `480×272`, native `sceGu`/`sceGum`)
+| Title Screen (`MICROPOLIS PSP`) | Gameplay (`SEL: Cam`) |
 | :---: | :---: |
 | ![PSP Title](docs/screenshots/psp_title.png) | ![PSP Gameplay](docs/screenshots/psp_gameplay.png) |
+
+### Linux x64 (`LINUX_BUILD`)
+> *Not built yet:* the `MICROPOLIS LINUX` UI branding is already implemented behind `LINUX_BUILD`, but a native Linux GUI/OpenGL executable has not been compiled yet (no screenshots shown until a real build exists).
 
 ---
 
