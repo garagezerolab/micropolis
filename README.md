@@ -4,7 +4,7 @@
 
 # Micropolis 360
 
-**Educational open-source 3D diorama port of [SimHacker/micropolis](https://github.com/SimHacker/micropolis) for Xbox 360, Windows x64 Portable, and Sony PSP**
+**Educational open-source 3D diorama port of [SimHacker/micropolis](https://github.com/SimHacker/micropolis) for Xbox 360, Windows x64 Portable, Linux x64 Portable, and Sony PSP**
 
 Developed by **[Garage Zero Lab](https://github.com/garagezerolab)** with the assistance of **Gemini AI** · Licensed under **GNU GPLv3**
 
@@ -24,7 +24,7 @@ It brings the original open-source **`MicropolisCore`** city-building simulation
 - **Real-time Day / Sunset / Night cycle** with warm illuminated windows, shaped riverbanks, atmospheric haze, and mountain horizon layers.
 - **Built-in audio:** 35 original Micropolis sound effects + gentle ambient synth pad.
 - **Bilingual UI (English / Italian)** with live interactive minimap, RCI demand bars, news ticker, budget, evaluation, 10/120-year history graphs, tile inspector, and **4 save slots**.
-- **Single-file, self-contained builds** with **platform-aware branding** (`MICROPOLIS 360` on Xbox 360, `MICROPOLIS WINDOWS` on Windows x64 Portable, `MICROPOLIS LINUX` via `LINUX_BUILD`, and `MICROPOLIS PSP` on Sony PSP).
+- **Single-file, self-contained builds** with **platform-aware branding** (`MICROPOLIS 360` on Xbox 360, `MICROPOLIS WINDOWS` on Windows x64 Portable, `MICROPOLIS LINUX` on Linux x64 Portable, and `MICROPOLIS PSP` on Sony PSP).
 - **Open-source UI font:** [Selawik 1.01](https://github.com/microsoft/Selawik) (*SIL Open Font License 1.1*).
 
 ---
@@ -46,8 +46,10 @@ It brings the original open-source **`MicropolisCore`** city-building simulation
 | :---: | :---: |
 | ![PSP Title](docs/screenshots/psp_title.png) | ![PSP Gameplay](docs/screenshots/psp_gameplay.png) |
 
-### Linux x64 (`LINUX_BUILD`)
-> *Not built yet:* the `MICROPOLIS LINUX` UI branding is already implemented behind `LINUX_BUILD`, but a native Linux GUI/OpenGL executable has not been compiled yet (no screenshots shown until a real build exists).
+### Linux x64 Portable (`MicropolisLinux_x64`, `1280×720`, SDL2 + OpenGL)
+| Title Screen (`MICROPOLIS LINUX`) | Gameplay (Kyoto) |
+| :---: | :---: |
+| ![Linux Title](docs/screenshots/linux_title.png) | ![Linux Gameplay](docs/screenshots/linux_gameplay.png) |
 
 ---
 
@@ -59,6 +61,7 @@ Each release binary is completely self-contained and embeds all textures, 3D mod
 | :--- | :--- | :--- | :--- |
 | **Xbox 360** *(RGH / JTAG / Xenia)* | `micropolis360.xex` | Native PPC `xsdk` + ATI Xenos GLSL shaders (`1280×720`, direct-to-eDRAM 2-pass) | `game:\saves\` |
 | **Windows x64 Portable** | `Micropolis360_Portable.exe` | Native Direct3D 11 (`4× MSAA`), static CRT (`/MT`), WinMM audio, XInput + Mouse/Keyboard | `saves\` next to the `.exe` |
+| **Linux x64 Portable** | `MicropolisLinux_x64` | Native SDL2 + OpenGL 2.1 (`1280×720`, resizable, 2048px decoded textures + night atlas), `48 kHz` audio | `saves/` next to the binary |
 | **Sony PSP** *(CFW / PPSSPP)* | `Micropolis360.iso` | Native `sceGu`/`sceGum` VFPU (`480×272`, 333 MHz), swizzled mipmaps, `44.1 kHz` float-LUT audio | `ms0:/PSP/SAVEDATA/MICROPOLIS360/` |
 
 ---
@@ -109,7 +112,15 @@ Each release binary is completely self-contained and embeds all textures, 3D mod
 
 ---
 
-### 3. Sony PSP (`Micropolis360.iso`)
+### 3. Linux x64 Portable (`MicropolisLinux_x64`)
+- **How it works:** A self-contained native 64-bit Linux executable (~19 MiB) using **SDL2 + OpenGL 2.1**. Embeds all full-resolution **2048×2048** textures (decoded at startup with mipmaps + generated night-window atlas), all 48 3D models, the animated 3D giant monster, Selawik OFL font, 24 cities, 8 scenarios, and 35 SFX (`48 kHz` SDL2 audio). Displays **`MICROPOLIS LINUX`** on startup.
+- **Installation:** Make executable (`chmod +x MicropolisLinux_x64`) and run `./MicropolisLinux_x64`. Requires standard system `libSDL2-2.0` and `libGL` runtime libraries.
+- **Saves:** Automatically stored in a `saves/` folder next to the binary.
+- **Controls:** Same Keyboard & Mouse layout as Windows (pixel-delta right-click camera orbit, calibrated wheel zoom, `Esc` edge-triggered menu, `F11` / `Alt+Enter` fullscreen, plus automatic SDL2 GameController support).
+
+---
+
+### 4. Sony PSP (`Micropolis360.iso`)
 - **How it works:** A native homebrew UMD ISO image (`MICR00360`, `PSP_SYSTEM_VER=3.90`, built with `mkisofs -iso-level 4 -xa -N -d` without `;1` version suffixes for real-hardware `isofs.prx` compatibility). Runs at **333 MHz** using the PSP `sceGu`/`sceGum` VFPU pipeline (`480×272`), swizzled mipmapped textures, a dedicated night-window atlas, an LRU chunk cache, and pure-`float` sine LUT `44.1 kHz` audio.
 - **Installation:** Copy `Micropolis360.iso` to `ms0:/ISO/Micropolis360.iso` on your PSP-1000/2000/3000/Go (CFW — UMD ISO mode: `Inferno` or `Sony NP9660`) or open it directly in **PPSSPP**.
 - **Saves:** Redirected automatically from read-only `disc0:` to `ms0:/PSP/SAVEDATA/MICROPOLIS360/` (with `ef0:` fallback for PSP Go internal storage).
@@ -153,6 +164,13 @@ cmake --build /root/micropolis360-build
 powershell -ExecutionPolicy Bypass -File tools/build_win64.ps1
 ```
 Outputs `dist/Micropolis360_Portable.exe`.
+
+### Linux x64 Portable (GCC + SDL2 + OpenGL)
+```bash
+sudo apt install libsdl2-dev libgl1-mesa-dev
+bash tools/build_linux.sh
+```
+Outputs `dist/MicropolisLinux_x64`.
 
 ### Sony PSP (`pspdev` v20241031, WSL Ubuntu 22.04)
 ```bash
