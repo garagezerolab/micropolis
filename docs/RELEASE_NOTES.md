@@ -7,8 +7,7 @@ Prima release pubblica multipiattaforma di **Micropolis 360**, porting 3D HD di 
 | :--- | :--- | :--- |
 | `micropolis360.xex` | `dist/micropolis360.xex` | Eseguibile nativo **Xbox 360** (RGH/JTAG/Xenia), self-contained |
 | `Micropolis360_Portable.exe` | `dist/Micropolis360_Portable.exe` | **Windows x64 Portatile** (DirectX 11, 4× MSAA, solo DLL di sistema) |
-| `Micropolis360.iso` | `dist/psp/ISO/Micropolis360.iso` | **Sony PSP** UMD ISO-9660 XA (`ULES99360`, `PSP_SYSTEM_VER=3.90`, no `;1`) |
-| `EBOOT.PBP` | `dist/psp/PSP/GAME/MICROPOLIS360/EBOOT.PBP` | **Sony PSP** Homebrew per `ms0:/PSP/GAME/MICROPOLIS360/` / PPSSPP |
+| `Micropolis360.iso` | `dist/psp/ISO/Micropolis360.iso` | **Sony PSP** UMD ISO-9660 XA homebrew (100% open-source GPLv3, `PSP_SYSTEM_VER=3.90`) |
 | `locandina_micropolis360.png` | `dist/locandina_micropolis360.png` | Locandina promozionale ufficiale (864×1152) |
 
 ## Novità incluse

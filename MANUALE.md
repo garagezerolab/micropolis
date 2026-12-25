@@ -1,6 +1,6 @@
 # Micropolis 360 — Manuale Rapido
 
-Porting 3D in alta definizione del classico **Micropolis / SimCity**, con simulazione originale `MicropolisCore`, illuminazione giorno/notte, alberi e fiumi rimasterizzati e disastri 3D (incluso **Godzilla**), disponibile per **Xbox 360**, **Windows 64-bit Portatile** e **Sony PSP**.
+Porting 3D in alta definizione del classico **Micropolis**, con simulazione originale `MicropolisCore`, illuminazione giorno/notte, alberi e fiumi rimasterizzati e disastri 3D (incluso **Mostro / Godzilla**), disponibile per **Xbox 360**, **Windows 64-bit Portatile** e **Sony PSP**.
 
 ---
 
@@ -8,9 +8,7 @@ Porting 3D in alta definizione del classico **Micropolis / SimCity**, con simula
 
 - **Xbox 360**: copia `dist/micropolis360.xex` in una cartella della console e avvialo da dash/launcher. Salvataggi in `game:\saves`.
 - **Windows 64-bit Portatile**: copia il singolo file `dist/Micropolis360_Portable.exe` in qualsiasi cartella e avvialo (DirectX 11, nessuna installazione). Salvataggi in `saves\` accanto all'`.exe`.
-- **Sony PSP** *(PSP-1000/2000/3000/Go con CFW o PPSSPP)*:
-  - **ISO** *(più comodo su PSP modificata)*: copia `dist/psp/ISO/Micropolis360.iso` in `ms0:/ISO/Micropolis360.iso`. Salvataggi in `ms0:/PSP/SAVEDATA/MICROPOLIS360`.
-  - **Homebrew `EBOOT.PBP`**: copia la cartella `dist/psp/PSP/GAME/MICROPOLIS360/` (contenente `EBOOT.PBP`) in `ms0:/PSP/GAME/MICROPOLIS360/`. Salvataggi in `saves/` accanto all'`EBOOT.PBP`.
+- **Sony PSP** *(PSP-1000/2000/3000/Go con CFW o PPSSPP)*: copia `Micropolis360.iso` in `ms0:/ISO/Micropolis360.iso` (modalità UMD ISO: `Inferno` o `Sony NP9660`). Salvataggi in `ms0:/PSP/SAVEDATA/MICROPOLIS360/`.
 
 ---
 

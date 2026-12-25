@@ -56,8 +56,7 @@ Scarica gli eseguibili pronti dalla sezione **[Releases](https://github.com/gara
 | :--- | :--- | :--- | :--- |
 | **Xbox 360** *(RGH / JTAG / Xenia)* | `micropolis360.xex` | Copia in `Hdd1:\Games\Micropolis360\` e avvia da Aurora/Freestyle/XeXMenu | `game:\saves\` |
 | **Windows 64-bit Portatile** | `Micropolis360_Portable.exe` | Copia il singolo `.exe` ovunque e avvialo (DirectX 11, nessuna installazione) | `saves\` accanto all'`.exe` |
-| **Sony PSP** *(CFW — consigliato)* | `Micropolis360.iso` | Copia in `ms0:/ISO/Micropolis360.iso` (modalità UMD ISO: `Inferno` o `Sony NP9660`) | `ms0:/PSP/SAVEDATA/MICROPOLIS360/` |
-| **Sony PSP** *(Homebrew / PPSSPP)* | `EBOOT.PBP` | Copia in `ms0:/PSP/GAME/MICROPOLIS360/EBOOT.PBP` | `saves/` accanto all'`EBOOT.PBP` |
+| **Sony PSP** *(CFW / PPSSPP)* | `Micropolis360.iso` | Copia in `ms0:/ISO/Micropolis360.iso` (modalità UMD ISO: `Inferno` o `Sony NP9660`) | `ms0:/PSP/SAVEDATA/MICROPOLIS360/` |
 
 Per la tabella comandi completa (Controller Xbox, Tastiera/Mouse e Sony PSP con combo `SELECT`) consulta [MANUALE.md](MANUALE.md).
 
@@ -86,10 +85,10 @@ Genera `dist/Micropolis360_Portable.exe` con CRT statico (`/MT`), Direct3D 11, `
 # Se rigeneri gli asset PSP offline:
 python3 tools/build_psp_assets.py
 
-# Compila EBOOT.PBP e Micropolis360.iso (ISO-9660 XA senza suffissi ;1):
+# Compila Micropolis360.iso (ISO-9660 XA senza suffissi ;1):
 bash tools/build_psp.sh
 ```
-Genera `dist/psp/PSP/GAME/MICROPOLIS360/EBOOT.PBP` e `dist/psp/ISO/Micropolis360.iso`.
+Genera `dist/psp/ISO/Micropolis360.iso`.
 
 ---
 
